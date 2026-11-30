@@ -14,7 +14,7 @@
 | Tiện ích nổi bật | hồ bơi, gym, lounge (từ video SSM NEO mẫu, chưa chắc cùng dự án) | **[XÁC NHẬN]** danh sách thật |
 | Chính sách bán hàng | hỗ trợ vay tới 70%, ân hạn gốc 5 năm, lãi suất tối đa 7,5%, miễn phí quản lý 24 tháng, bàn giao Q3/2028 (từ video mẫu) | **[XÁC NHẬN]** còn đúng/ còn hiệu lực |
 | Giá / diện tích | — | Nếu muốn nêu giá thì anh cung cấp |
-| Thông tin liên hệ cuối video | Tên: Quang Ninh | SĐT/Zalo |
+| Thông tin liên hệ cuối video | Chốt: "Liên hệ em Quang Ninh SSM" (không đưa SĐT) | Không cần thêm |
 | Hình ảnh dự án | — | Ảnh phối cảnh, nội thất, flycam, logo LUMIÈRE (anh gửi) |
 
 ## 2. Quy tắc giữ phong cách (từ VIDEO STYLE MASTER)
@@ -22,18 +22,18 @@
 - Camera: gimbal trượt chậm, flycam chậm; người dẫn nhìn thẳng ống kính, lệch 1/3 khung.
 - Màu be-kem-gỗ-champagne ấm, ánh sáng mềm ~3000–3500K, cảnh ngoại thất hơi mát hơn.
 - Logo SSM NEO (trên trái) + SSM GROUP (trên phải) cố định cả video; phụ đề trắng, sans-serif mảnh, góc dưới trái, 3–6 từ/cụm, không hộp nền.
-- Trang phục người dẫn: **áo đen** (cổ cao nếu có) + **quần be/kem**. Ảnh anh mặc áo đen sẵn → hợp; thêm quần be khi quay.
+- Trang phục người dẫn: **áo đen** (cổ cao nếu có) + **quần be/kem** — anh Ninh đã xác nhận giữ nguyên theo quy chuẩn.
 - Điểm lệch so với mẫu (cần anh đồng ý): phụ đề mẫu là tiếng Anh, bản này em soạn **tiếng Việt**, giữ nguyên kiểu chữ/vị trí. Nếu anh muốn song ngữ/tiếng Anh, báo em đổi.
 
 ## 3. Kịch bản lời thoại (anh đọc, ~57s, tốc độ vừa, ấm, rõ)
 
 | Thời gian | Lời thoại |
 |---|---|
-| 0–9s | "Xin chào, anh là Quang Ninh. Hôm nay anh đưa mọi người đến với **LUMIÈRE Essence Peak** tại **Cổ Loa** — nơi sự tinh tế gặp chất lượng sống." |
+| 0–9s | "Xin chào, em là Quang Ninh, SSM. Hôm nay em đưa mọi người đến với **LUMIÈRE Essence Peak** tại **Cổ Loa** — nơi sự tinh tế gặp chất lượng sống." |
 | 9–30s | "**[XÁC NHẬN]** Lấy thiên nhiên làm cảm hứng. Kiến trúc hòa quyện không gian xanh. Mỗi tiện ích — [tiện ích 1], [tiện ích 2], [tiện ích 3] — đều hướng đến sức khỏe và sự thư thái." |
 | 30–39s | "Từ trên cao, Essence Peak nổi bật giữa **[XÁC NHẬN: bối cảnh Cổ Loa]**, kết nối thuận tiện **[XÁC NHẬN]**." |
 | 39–50s | "Dự án hiện đang mở bán với **[XÁC NHẬN: chính sách]**. Anh em nhà đầu tư và khách ở thực đều có phương án phù hợp." |
-| 50–57s | "Căn hộ bàn giao **[XÁC NHẬN]**. Liên hệ anh Quang Ninh **[SĐT/Zalo – XÁC NHẬN]** để được tư vấn và xem nhà. SSM đồng hành cùng anh chị." |
+| 50–57s | "Căn hộ bàn giao **[XÁC NHẬN]**. Liên hệ em Quang Ninh SSM để được tư vấn và xem nhà. SSM đồng hành cùng anh chị." |
 
 (Em để chỗ trống thay vì tự bịa. Anh điền xong em chỉnh lại độ dài cho vừa 57s.)
 
