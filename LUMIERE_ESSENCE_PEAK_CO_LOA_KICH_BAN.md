@@ -58,7 +58,12 @@ Cảnh có anh: #1, #7 (một phần), #10, #12.
 
 ## 5. Prompt tạo video AI (dán vào công cụ AI video)
 
-**Điều kiện:** tải **ảnh selfie của anh** làm ảnh tham chiếu khuôn mặt (character/face reference) ở MỌI cảnh có anh. Ảnh hiện tại là selfie đêm, ánh sáng vàng, nghiêng nhẹ; để giống hơn nên bổ sung 2–3 ảnh chính diện ban ngày, nền sáng, không filter.
+**Điều kiện:** tải ảnh của anh làm ảnh tham chiếu khuôn mặt (character/face reference) ở MỌI cảnh có anh. Bộ ảnh tham chiếu hiện có (ảnh không nằm trong repo):
+1. **Ảnh chính (tốt nhất)**: selfie trong xe, ban ngày, chính diện, áo sơ mi trắng, nét, sáng đều → dùng làm tham chiếu số 1.
+2. Ảnh sự kiện (vest nâu sẫm, có logo LUMIÈRE / Masterise Homes / SSM GROUP): mặt nhỏ, ánh sáng sân khấu → chỉ làm tham chiếu phụ (tham khảo dáng người, vest).
+3. Selfie đêm trước cổng Beach Beer: ánh vàng, nghiêng nhẹ → chỉ dùng bổ trợ.
+
+Nên thêm 1–2 ảnh nghiêng 3/4 ban ngày nền sáng, không filter để giữ khuôn mặt ổn định qua các góc quay.
 
 **Prompt nền (thêm vào đầu mọi cảnh):**
 > Cinematic real-estate presenter video, 16:9, 30fps, luxury modern apartment lobby, warm neutral palette (beige, cream, wood, champagne), soft natural light with warm 3000–3500K LED accents, shallow depth of field, smooth gimbal movement, clean premium TikTok look, no text overlay, no watermark.
