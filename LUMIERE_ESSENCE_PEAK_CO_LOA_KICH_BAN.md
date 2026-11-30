@@ -4,16 +4,16 @@
 - **Người dẫn**: anh (theo ảnh selfie anh gửi, dùng làm ảnh tham chiếu khuôn mặt).
 - **Đầu ra**: lời thoại + storyboard từng cảnh + prompt tạo video AI. (Môi trường này không tạo video từ khuôn mặt được; dùng công cụ AI video hoặc tự quay/dựng theo storyboard.)
 
-> ⚠️ Mọi chỗ ghi **[XÁC NHẬN]** là thông tin em chưa có nguồn chắc chắn về dự án Cổ Loa. Anh điền/ xác nhận trước khi dùng. Các con số chính sách lấy từ video mẫu căn Y2-09-03 (tòa Essence Peak), CHƯA phải số của bản này.
+> Thông tin dự án đã học từ nguồn công khai, xem `DU_AN_LUMIERE_ESSENCE_PEAK_THONG_TIN.md` (có nguồn từng mục). Chỗ **[XÁC NHẬN]** còn lại là chính sách bán hàng và mốc bàn giao: chưa có nguồn công khai tin cậy; số trong video mẫu căn Y2-09-03 chỉ dùng khi anh Ninh xác nhận còn hiệu lực.
 
-## 1. Thông tin cần anh xác nhận (đừng đăng nếu chưa điền)
+## 1. Thông tin dự án (đã học từ mạng) và phần còn thiếu
 | Mục | Hiện có | Cần |
 |---|---|---|
-| Vị trí / đường / kết nối Cổ Loa | — | **[XÁC NHẬN]** địa chỉ, kết nối, khoảng cách các mốc |
-| Chủ đầu tư / thương hiệu | SSM GROUP, Masterise Homes (từ video mẫu) | **[XÁC NHẬN]** |
-| Tiện ích nổi bật | hồ bơi, gym, lounge (từ video SSM NEO mẫu, chưa chắc cùng dự án) | **[XÁC NHẬN]** danh sách thật |
-| Chính sách bán hàng | hỗ trợ vay tới 70%, ân hạn gốc 5 năm, lãi suất tối đa 7,5%, miễn phí quản lý 24 tháng, bàn giao Q3/2028 (từ video mẫu) | **[XÁC NHẬN]** còn đúng/ còn hiệu lực |
-| Giá / diện tích | — | Nếu muốn nêu giá thì anh cung cấp |
+| Vị trí / kết nối | Khu đô thị Vinhomes Global Gate, Đông Anh (khu vực Cổ Loa), bên hồ 32ha; cầu Tứ Liên: Hồ Tây ~5 phút, trung tâm ~15 phút; Nội Bài ~20 phút | Đã có nguồn (VnEconomy) |
+| Chủ đầu tư / thương hiệu | Masterise Homes, dòng LUMIÈRE Series (dấu ấn thứ 8) | Đã có nguồn; vai trò SSM do anh xác nhận |
+| Tiện ích nổi bật | 23 tiện ích ngoài trời + 30 trong nhà; phòng thưởng trà, sảnh thương gia, vườn thư giãn, công viên thú cưng, ẩm thực/café ngoài trời; gần Wonderland, Mega Mall, VEC | Đã có nguồn (VnEconomy); danh sách 53 tiện ích chi tiết chưa có |
+| Chính sách bán hàng | vay tới 70%, ân hạn gốc 5 năm, lãi suất tối đa 7,5%, miễn phí quản lý 24 tháng, bàn giao Q3/2028 (chỉ từ video mẫu) | **[XÁC NHẬN]** còn hiệu lực |
+| Giá / diện tích | 1PN 36,3–45,3 m²; 2PN 57,1–65,3 m²; 3PN 78,5–102,9 m²; 2 tòa 45 tầng, ~1.640 căn; giá tham khảo Peak 1: 180–200 triệu/m² (CafeLand) | Giá chỉ tham khảo; muốn nêu giá thì anh xác nhận |
 | Thông tin liên hệ cuối video | Chốt: "Liên hệ em Quang Ninh SSM" (không đưa SĐT) | Không cần thêm |
 | Hình ảnh dự án | — | Ảnh phối cảnh, nội thất, flycam, logo LUMIÈRE (anh gửi) |
 
@@ -29,13 +29,13 @@
 
 | Thời gian | Lời thoại |
 |---|---|
-| 0–9s | "Xin chào, em là Quang Ninh, SSM. Hôm nay em đưa mọi người đến với **LUMIÈRE Essence Peak** tại **Cổ Loa** — nơi sự tinh tế gặp chất lượng sống." |
-| 9–30s | "**[XÁC NHẬN]** Lấy thiên nhiên làm cảm hứng. Kiến trúc hòa quyện không gian xanh. Mỗi tiện ích — [tiện ích 1], [tiện ích 2], [tiện ích 3] — đều hướng đến sức khỏe và sự thư thái." |
-| 30–39s | "Từ trên cao, Essence Peak nổi bật giữa **[XÁC NHẬN: bối cảnh Cổ Loa]**, kết nối thuận tiện **[XÁC NHẬN]**." |
-| 39–50s | "Dự án hiện đang mở bán với **[XÁC NHẬN: chính sách]**. Anh em nhà đầu tư và khách ở thực đều có phương án phù hợp." |
-| 50–57s | "Căn hộ bàn giao **[XÁC NHẬN]**. Liên hệ em Quang Ninh SSM để được tư vấn và xem nhà. SSM đồng hành cùng anh chị." |
+| 0–9s | "Xin chào, em là Quang Ninh, SSM. Hôm nay em đưa mọi người đến với **LUMIÈRE Essence Peak** tại Global Gate, Cổ Loa — nơi sự tinh tế gặp chất lượng sống." |
+| 9–30s | "Lấy cảm hứng từ hoa sen, những đường cong mềm mại như từng lớp cánh sen. Với 23 tiện ích ngoài trời và 30 tiện ích trong nhà, mỗi không gian đều hướng đến sức khỏe và sự thư thái." |
+| 30–39s | "Từ trên cao, hai tòa tháp 45 tầng vươn lên bên hồ trung tâm 32 hecta, nằm ngay trái tim Global Gate." |
+| 39–50s | "Qua cầu Tứ Liên, chỉ khoảng 5 phút đến Hồ Tây, 15 phút vào trung tâm Hà Nội, 20 phút ra sân bay Nội Bài. Dự án đang mở bán với **[XÁC NHẬN: chính sách]**." |
+| 50–57s | "Căn hộ 1 đến 3 phòng ngủ, bàn giao chuẩn quốc tế **[XÁC NHẬN: thời điểm]**. Liên hệ em Quang Ninh SSM để được tư vấn và xem nhà. SSM đồng hành cùng anh chị." |
 
-(Em để chỗ trống thay vì tự bịa. Anh điền xong em chỉnh lại độ dài cho vừa 57s.)
+(Số liệu trong lời thoại lấy từ VnEconomy và CafeLand, xem file thông tin dự án. Em chưa kiểm tra độ dài đọc thực tế; anh đọc thử rồi báo em chỉnh cho vừa 57s.)
 
 ## 4. Storyboard theo giây
 
