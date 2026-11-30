@@ -82,3 +82,25 @@ Công thức: **Presenter (hook) → B-roll tiện ích/dự án → Presenter (
 - Chưa phiên âm lời nói và chưa phân tích thể loại/nhạc nền (công cụ trong môi trường này không có sẵn). Nếu cần quy chuẩn chính xác về giọng/nhạc, hãy cung cấp lời thoại/nhạc hoặc yêu cầu bổ sung.
 - Phân tích hình ảnh dựa trên ~19 khung hình lấy mẫu mỗi 3 giây + 21 điểm cắt cảnh tự động; một số chi tiết nhỏ có thể sót.
 - Video mẫu ở 1024×576 nên chi tiết chất lượng ảnh (grain, độ nét) chỉ ước lượng.
+
+---
+
+## 11. BỔ SUNG SAU KHI PHÂN TÍCH KỸ HƠN (30/11/2026)
+Lý do: bản dựng chỉ từ ảnh tĩnh bị đánh giá "nhạt". Đo lại video mẫu và so với bản dựng:
+
+| Chỉ số | Video mẫu | Bản dựng ảnh tĩnh (cũ) |
+|---|---|---|
+| Độ sáng trung bình | 0,46 | 0,44 |
+| Tương phản (độ lệch chuẩn độ sáng) | 0,22 | 0,21 |
+| Độ bão hòa | 0,32 | 0,27 |
+| Tỉ lệ đỏ/xanh dương (độ ấm) | **1,37** (rất ấm) | **1,06** (gần trung tính) |
+| Âm lượng RMS trung bình | **−10,7 dB** (to, nén mạnh; khoảng −26 đến −5,5 dB) | −18,6 dB |
+
+Kết luận cần giữ khi làm video mới:
+1. **Màu ấm hơn nhiều**: phải chỉnh màu về tông ấm (be/vàng) và tăng bão hòa ~20% thay vì để ảnh gốc trung tính.
+2. **B-roll là cảnh quay thật bằng gimbal, camera di chuyển liên tục** (dolly/slide qua không gian có chiều sâu), không phải ảnh tĩnh. Nếu chỉ có ảnh phối cảnh: dùng chuyển động camera mạnh hơn (push-in/pull-out đến 25–30%, pan chéo), có xê dịch nhẹ như cầm tay, ease-in-out.
+3. **Nhịp cắt đo được**: B-roll 1,4–3,0s/cảnh; flycam dài ~6,6s; cảnh người dẫn dài ~9–10s; người dẫn chiếm ~40% thời lượng (mở đầu, giữa, kết). Chuyển cảnh chủ yếu cắt thẳng, xen **whip-pan có mờ chuyển động** (ví dụ cuối cảnh thang máy).
+4. **Người dẫn thật là linh hồn của video**: biểu cảm, cử chỉ tay, nhìn thẳng ống kính, bước đi trong khung hình; có cảnh người dẫn bước ra từ thang máy. Thiếu người dẫn thật video sẽ khô và "nhạt".
+5. **Phụ đề**: bám theo từng nhịp lời nói (cụm 3–6 từ), góc dưới trái.
+6. **Âm thanh**: to, nén mạnh, nhạc nền có nhịp trống rõ (nhịp ~81 BPM, hoặc 161 nếu đếm nửa nhịp); cắt cảnh nên rơi vào nhịp.
+7. Điểm chưa phân tích được: lời nói và thể loại nhạc (chưa có công cụ nhận dạng giọng nói).
