@@ -85,3 +85,18 @@ Nên thêm 1–2 ảnh nghiêng 3/4 ban ngày nền sáng, không filter để g
 - Dùng khuôn mặt anh: chỉ cho video của anh/ công ty anh. Ảnh selfie **không** được commit vào repo.
 - Số liệu pháp lý/ chính sách phải kiểm tra trước khi đăng; không dùng số của căn khác.
 - Chưa có lồng tiếng/nhạc: anh tự thu âm hoặc dùng giọng AI; em chưa phân tích giọng/nhạc của video mẫu.
+
+
+## 7. Kho ảnh trên Google Drive (anh Ninh gửi link thư mục)
+Thư mục: https://drive.google.com/drive/folders/1k-XxAoCUqdkVBdgEshJG8ig-7LxSLWro — khoảng 55 ảnh JPG. Em mới đọc danh sách và tên file; **chưa mở xem nội dung ảnh** (tải hết ảnh qua công cụ này rất nặng). Bảng dưới ghép các ảnh có tên rõ vào storyboard (theo tên file, cần anh xem lại):
+
+| Cảnh storyboard | Ảnh gợi ý (tên file → ID Drive) |
+|---|---|
+| 1, 12 – nền sảnh (hoặc cảnh quay thật) | `sảnh chính dự án.jpg` → 1tac7TOo84NRn5jS4d0bV5LV6KI-96qe9; `sảnh chính-tòa Y2.jpg` → 1OnlxvlLj98FIBCJsPrHCsG45pStFuSBS |
+| 10 – sảnh thang máy | `sảnh thang máy.jpg` → 1uUCBrC_Ia5Wlp785lapXkJQGti1QTduf |
+| 4 – gym | `Gym-Y2.jpg` → 1xeyivbow6tVlSsa-3PAxzYUwCK2xzJKK |
+| 5–6 – bể bơi | `Bể bơi trong nhà-Y2.jpg` → 1NK3Q_bFdfzErDHscyGg3HD9QfPWKplEx; `Bể bơi ngoài trời tòa Y2.jpg` → 1JggmoJbxUV-Jre07vN2n2RhOopkYjyJV |
+| 6, 11 – nội thất căn hộ | `phòng khách.jpg` → 1CWQkBZ84ZkM6OjH2CVpInRniD2oeIGyO; `Phòng Khách-Y2.jpg` → 15Tc89OfFuZUQ1dA1LJ5kzo4H2yIGA5hT; `phòng khacsh1-Y2.jpg` → 1b6YsGb_jSo1110Zy3M_GFHNYiDfmO7rZ; `Phòng ngủ.jpg` → 1vy9dKQtIckY4D_Pz_PsG2zwodWUAj34s; `Barthroom-tòa Y2.jpg` → 13lKSi2P42yLmV46Gm6YyVhS8Rt6KzZHI |
+| Còn lại | khoảng 45 ảnh đặt tên dạng `z7681…`, `z7712…`: chưa biết nội dung (có thể phối cảnh, mặt bằng, bản đồ…) — cần xem để xếp vào cảnh flycam 8–9 và bản đồ |
+
+Lưu ý: không đưa ảnh vào repo; chỉ lưu tên file/ID. Ảnh là tài liệu của dự án/SSM, chỉ dùng cho video bán hàng của anh.
