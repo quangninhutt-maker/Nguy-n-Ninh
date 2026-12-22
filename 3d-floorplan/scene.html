@@ -59,31 +59,31 @@ function addBox(x0,y0,x1,y1,h,m,yb=0,top=null){ // disp coords
  const mesh=new THREE.Mesh(g,top?[m,m,top,m,m,m]:m);mesh.position.set(X(x0)+w/2,yb+h/2,Z(y0)+d/2);mesh.castShadow=true;mesh.receiveShadow=true;sc.add(mesh);return mesh}
 const WH=1.85;
 const WIN=[[84,458,106,532],[84,866,106,1064],[84,1076,432,1098],[104,446,326,466],[470,446,692,466],[1146,636,1170,992],[246,1196,428,1212]];
-const sill=0.42;
+const sill=0.42;const FLOOR=new Set([0,1,2,3,4]);const sillOf=w=>FLOOR.has(WIN.indexOf(w))?0.02:sill;
 const glassM=mat(0xb9d3d8,{transparent:true,opacity:.28,roughness:.05,metalness:.2});
 const frameM=mat(0x161616,{roughness:.45,metalness:.3});
 function inWin(q){const cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2;return WIN.find(w=>cx>w[0]&&cx<w[2]&&cy>w[1]&&cy<w[3]);}
 const winCells=[];
 for(const q of geo.walls){
  const w=inWin(q);
- if(w){winCells.push([q,w]);addBox(q[0],q[1],q[2]+0.6,q[3]+0.6,sill,wallMat,0,topMat);continue;}
+ if(w){winCells.push([q,w]);if(sillOf(w)>0.1)addBox(q[0],q[1],q[2]+0.6,q[3]+0.6,sill,wallMat,0,topMat);continue;}
  addBox(q[0],q[1],q[2]+0.6,q[3]+0.6,WH,wallMat,0,topMat);
 }
 for(const [q,w] of winCells){
  const horiz=(w[2]-w[0])>(w[3]-w[1]);
- addBox(q[0]+(horiz?0:3),q[1]+(horiz?3:0),q[2]+0.6-(horiz?0:3),q[3]+0.6-(horiz?3:0),WH-sill-0.08,glassM,sill);
+ addBox(q[0]+(horiz?0:3),q[1]+(horiz?3:0),q[2]+0.6-(horiz?0:3),q[3]+0.6-(horiz?3:0),WH-sillOf(w)-0.08,glassM,sillOf(w));
 }
 for(const w of WIN){
  const horiz=(w[2]-w[0])>(w[3]-w[1]);
  // top rail
- addBox(w[0],w[1],w[2],w[3],0.08,frameM,WH-0.08);
+ addBox(w[0],w[1],w[2],w[3],0.05,frameM,WH-0.05);
  // sill rail
- addBox(w[0],w[1],w[2],w[3],0.04,frameM,sill);
+ addBox(w[0],w[1],w[2],w[3],0.025,frameM,sillOf(w));
  // mullions every ~1.0 m
  const len=horiz?(w[2]-w[0]):(w[3]-w[1]);const n=Math.max(1,Math.round(len/M/1.0));
  for(let i=0;i<=n;i++){const t=i/n;
-  if(horiz){const x=w[0]+t*(w[2]-w[0]);addBox(x-2,w[1],x+2,w[3],WH-sill-0.08,frameM,sill);}
-  else{const y=w[1]+t*(w[3]-w[1]);addBox(w[0],y-2,w[2],y+2,WH-sill-0.08,frameM,sill);}
+  if(horiz){const x=w[0]+t*(w[2]-w[0]);addBox(x-0.8,w[1],x+0.8,w[3],WH-sillOf(w)-0.05,frameM,sillOf(w));}
+  else{const y=w[1]+t*(w[3]-w[1]);addBox(w[0],y-0.8,w[2],y+0.8,WH-sillOf(w)-0.05,frameM,sillOf(w));}
  }
 }
 // windows: dark frame glass on exterior walls (left, top, right of living, bottom bedrooms)
