@@ -58,8 +58,8 @@ function addBox(x0,y0,x1,y1,h,m,yb=0,top=null){ // disp coords
  const w=(x1-x0)/M,d=(y1-y0)/M;const g=new THREE.BoxGeometry(w,h,d);
  const mesh=new THREE.Mesh(g,top?[m,m,top,m,m,m]:m);mesh.position.set(X(x0)+w/2,yb+h/2,Z(y0)+d/2);mesh.castShadow=true;mesh.receiveShadow=true;sc.add(mesh);return mesh}
 const WH=1.85;
-const WIN=[[84,458,106,532],[84,866,106,1064],[84,1076,432,1098],[104,446,326,466],[470,446,692,466],[1146,636,1170,992],[246,1196,428,1212]];
-const sill=0.42;const FLOOR=new Set([0,1,2,3,4,5]);const sillOf=w=>FLOOR.has(WIN.indexOf(w))?0.02:sill;
+const WIN=[[84,458,106,532],[84,866,106,1064],[84,1076,432,1098],[104,446,326,466],[470,446,692,466],[246,1196,428,1212]];
+const sill=0.42;const FLOOR=new Set([0,1,2,3,4]);const sillOf=w=>FLOOR.has(WIN.indexOf(w))?0.02:sill;
 const glassM=mat(0xb9d3d8,{transparent:true,opacity:.28,roughness:.05,metalness:.2});
 const frameM=mat(0x161616,{roughness:.45,metalness:.3});
 function inWin(q){const cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2;return WIN.find(w=>cx>w[0]&&cx<w[2]&&cy>w[1]&&cy<w[3]);}
