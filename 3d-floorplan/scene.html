@@ -59,7 +59,7 @@ function addBox(x0,y0,x1,y1,h,m,yb=0,top=null){ // disp coords
  const mesh=new THREE.Mesh(g,top?[m,m,top,m,m,m]:m);mesh.position.set(X(x0)+w/2,yb+h/2,Z(y0)+d/2);mesh.castShadow=true;mesh.receiveShadow=true;sc.add(mesh);return mesh}
 const WH=1.85;
 const WIN=[[84,458,106,532],[84,866,106,1064],[84,1076,432,1098],[104,446,326,466],[470,446,692,466],[1146,636,1170,992],[246,1196,428,1212]];
-const sill=0.42;const FLOOR=new Set([0,1,2,3,4]);const sillOf=w=>FLOOR.has(WIN.indexOf(w))?0.02:sill;
+const sill=0.42;const FLOOR=new Set([0,1,2,3,4,5]);const sillOf=w=>FLOOR.has(WIN.indexOf(w))?0.02:sill;
 const glassM=mat(0xb9d3d8,{transparent:true,opacity:.28,roughness:.05,metalness:.2});
 const frameM=mat(0x161616,{roughness:.45,metalness:.3});
 function inWin(q){const cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2;return WIN.find(w=>cx>w[0]&&cx<w[2]&&cy>w[1]&&cy<w[3]);}
@@ -76,9 +76,9 @@ for(const [q,w] of winCells){
 for(const w of WIN){
  const horiz=(w[2]-w[0])>(w[3]-w[1]);
  // top rail
- addBox(w[0],w[1],w[2],w[3],0.05,frameM,WH-0.05);
+ {const ix=horiz?0:(w[2]-w[0])*0.3,iy=horiz?(w[3]-w[1])*0.3:0;addBox(w[0]+ix,w[1]+iy,w[2]-ix,w[3]-iy,0.04,frameM,WH-0.04);}
  // sill rail
- addBox(w[0],w[1],w[2],w[3],0.025,frameM,sillOf(w));
+ {const ix=horiz?0:(w[2]-w[0])*0.3,iy=horiz?(w[3]-w[1])*0.3:0;addBox(w[0]+ix,w[1]+iy,w[2]-ix,w[3]-iy,0.02,frameM,sillOf(w));}
  // mullions every ~1.0 m
  const len=horiz?(w[2]-w[0]):(w[3]-w[1]);const n=Math.max(1,Math.round(len/M/1.0));
  for(let i=0;i<=n;i++){const t=i/n;
@@ -92,6 +92,16 @@ const frame2=mat(0x1d1d1d,{roughness:.5});
 
 // balcony glass railing along south of balcony / east
 addBox(700,708,1142,714,1.05,glassM,0.02);
+addBox(700,709,1142,711,0.04,frameM,1.07);
+for(let x=832;x<=1112;x+=70){addBox(x-0.8,708,x+0.8,712,WH-0.05,frameM,0.02);}
+addBox(832,708,1112,712,WH-0.1,glassM,0.02);addBox(832,708,1112,712,0.04,frameM,WH-0.04);
+
+// glass-balustrade balcony (north + east), steel handrail and point-fixing posts
+const steel=mat(0xb9bdc0,{roughness:.3,metalness:.8});
+addBox(803,614,1142,622,1.08,glassM,0.05);addBox(803,612,1142,624,0.04,steel,1.1);
+addBox(1136,614,1146,706,1.08,glassM,0.05);addBox(1134,614,1148,706,0.04,steel,1.1);
+for(let x=830;x<1142;x+=85){addBox(x-1.2,614,x+1.2,622,0.14,steel,0.9);}
+for(let y=640;y<706;y+=40){addBox(1136,y-1.2,1146,y+1.2,0.14,steel,0.9);}
 // furniture helpers
 const wood=mat(0x7d5c44,{roughness:.55}),cream=mat(0xe6dccb,{roughness:.85}),marble=mat(0xf0eeea,{roughness:.25,metalness:.05}),
  brown=mat(0x9b7a5a,{roughness:.9}),olive=mat(0x6d7a4a,{roughness:.9}),dark=mat(0x2a2a2a),white=mat(0xf4f1ea,{roughness:.6}),beige=mat(0xcbb99f,{roughness:.9}),stone=mat(0xd8d0c2,{roughness:.5});
