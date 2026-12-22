@@ -106,26 +106,32 @@ for(let y=640;y<706;y+=40){addBox(1136,y-1.2,1146,y+1.2,0.14,steel,0.9);}
 const wood=mat(0x7d5c44,{roughness:.55}),cream=mat(0xe6dccb,{roughness:.85}),marble=mat(0xf0eeea,{roughness:.25,metalness:.05}),
  brown=mat(0x9b7a5a,{roughness:.9}),olive=mat(0x6d7a4a,{roughness:.9}),dark=mat(0x2a2a2a),white=mat(0xf4f1ea,{roughness:.6}),beige=mat(0xcbb99f,{roughness:.9}),stone=mat(0xd8d0c2,{roughness:.5});
 const B=(x0,y0,x1,y1,h,m,yb=0)=>addBox(x0,y0,x1,y1,h,m,yb);
-function bed(x0,y0,x1,y1,head){ // head: 'L' or 'R'
+function bed(x0,y0,x1,y1,head){ // head: 'L','R','T'
+ B(x0,y0,x1,y1,.38,cream);
+ if(head==='T'){
+  B(x0-6,y0-8,x1+6,y0+6,1.15,beige);
+  B(x0,y0+(y1-y0)*.42,x1,y1,.46,mat(0x9a8571,{roughness:.95}),0);
+  const pw=(x1-x0-24)/2;for(const k of [0,1]){const xx=x0+8+k*(pw+8);B(xx,y0+8,xx+pw,y0+30,.52,white,.3);}
+  B(x0-30,y0-6,x0-4,y0+22,.5,wood);B(x1+4,y0-6,x1+30,y0+22,.5,wood);
+  B(x0-4,y0+30,x1+4,y1+60,.012,beige);
+  return;
+ }
  B(x0,y0,x1,y1,.38,cream);
  const hb=head==='L'?[x0-8,y0-6,x0+6,y1+6]:[x1-6,y0-6,x1+8,y1+6];
- B(...hb,1.05,beige);
+ B(...hb,1.15,beige);
  const bl=head==='L'?[x0+(x1-x0)*.42,y0,x1,y1]:[x0,y0,x1-(x1-x0)*.42,y1];
  B(...bl,.46,mat(0x9a8571,{roughness:.95}),0);
- // pillows
  const px=head==='L'?x0+8:x1-8-22; const pw=22;
  for(const k of [0,1]){const yy=y0+8+k*((y1-y0-16)/2);B(px,yy,px+pw,yy+(y1-y0-24)/2,.52,white,.3);}
- // nightstands
  const nx=head==='L'?[x0-6,x0+22]:[x1-22,x1+6];
  B(nx[0],y0-26,nx[1],y0-2,.5,wood);B(nx[0],y1+2,nx[1],y1+26,.5,wood);
- // rug
  const rx=head==='L'?[x0+30,x1+60]:[x0-60,x1-30];
  B(rx[0],y0-4,rx[1],y1+4,.012,beige);
 }
 // beds
 bed(112,529,269,734,'L'); // master
 bed(512,482,669,672,'R'); // bedroom 2 (top middle)
-bed(135,844,324,1001,'L'); // bedroom 3
+bed(135,844,324,1001,'T'); // bedroom 3
 // wardrobes
 B(103,790,423,834,1.6,wood);B(527,790,688,834,1.6,wood);B(377,846,423,969,1.6,wood);
 // console
