@@ -57,17 +57,41 @@ const wg=[];let wi=0;
 function addBox(x0,y0,x1,y1,h,m,yb=0,top=null){ // disp coords
  const w=(x1-x0)/M,d=(y1-y0)/M;const g=new THREE.BoxGeometry(w,h,d);
  const mesh=new THREE.Mesh(g,top?[m,m,top,m,m,m]:m);mesh.position.set(X(x0)+w/2,yb+h/2,Z(y0)+d/2);mesh.castShadow=true;mesh.receiveShadow=true;sc.add(mesh);return mesh}
+const WH=1.85;
+const WIN=[[84,458,106,532],[84,866,106,1064],[84,1076,432,1098],[104,446,326,466],[470,446,692,466],[1146,636,1170,992],[246,1196,428,1212]];
+const sill=0.42;
+const glassM=mat(0xb9d3d8,{transparent:true,opacity:.28,roughness:.05,metalness:.2});
+const frameM=mat(0x161616,{roughness:.45,metalness:.3});
+function inWin(q){const cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2;return WIN.find(w=>cx>w[0]&&cx<w[2]&&cy>w[1]&&cy<w[3]);}
+const winCells=[];
 for(const q of geo.walls){
- const h=q[3]<485?2.3:(q[2]<112?1.5:1.35);
- addBox(q[0],q[1],q[2]+0.6,q[3]+0.6,h,wallMat,0,topMat);
+ const w=inWin(q);
+ if(w){winCells.push([q,w]);addBox(q[0],q[1],q[2]+0.6,q[3]+0.6,sill,wallMat,0,topMat);continue;}
+ addBox(q[0],q[1],q[2]+0.6,q[3]+0.6,WH,wallMat,0,topMat);
+}
+for(const [q,w] of winCells){
+ const horiz=(w[2]-w[0])>(w[3]-w[1]);
+ addBox(q[0]+(horiz?0:3),q[1]+(horiz?3:0),q[2]+0.6-(horiz?0:3),q[3]+0.6-(horiz?3:0),WH-sill-0.08,glassM,sill);
+}
+for(const w of WIN){
+ const horiz=(w[2]-w[0])>(w[3]-w[1]);
+ // top rail
+ addBox(w[0],w[1],w[2],w[3],0.08,frameM,WH-0.08);
+ // sill rail
+ addBox(w[0],w[1],w[2],w[3],0.04,frameM,sill);
+ // mullions every ~1.0 m
+ const len=horiz?(w[2]-w[0]):(w[3]-w[1]);const n=Math.max(1,Math.round(len/M/1.0));
+ for(let i=0;i<=n;i++){const t=i/n;
+  if(horiz){const x=w[0]+t*(w[2]-w[0]);addBox(x-2,w[1],x+2,w[3],WH-sill-0.08,frameM,sill);}
+  else{const y=w[1]+t*(w[3]-w[1]);addBox(w[0],y-2,w[2],y+2,WH-sill-0.08,frameM,sill);}
+ }
 }
 // windows: dark frame glass on exterior walls (left, top, right of living, bottom bedrooms)
-const glass=mat(0x9fb4b8,{transparent:true,opacity:.35,roughness:.1,metalness:.3});
-const frame=mat(0x1d1d1d,{roughness:.5});
-function win(x0,y0,x1,y1,h0=0.9,h1=2.35){const hh=h1-h0;addBox(x0,y0,x1,y1,hh,frame,h0);const eps=(x1-x0)<(y1-y0)?[1.2,0]:[0,1.2];
- addBox(x0+eps[0],y0+eps[1],x1-eps[0],y1-eps[1],hh-.12,glass,h0+.06);}
+const glass2=mat(0x9fb4b8,{transparent:true,opacity:.35,roughness:.1,metalness:.3});
+const frame2=mat(0x1d1d1d,{roughness:.5});
+
 // balcony glass railing along south of balcony / east
-addBox(700,708,1142,714,1.05,glass,0.02);
+addBox(700,708,1142,714,1.05,glassM,0.02);
 // furniture helpers
 const wood=mat(0x7d5c44,{roughness:.55}),cream=mat(0xe6dccb,{roughness:.85}),marble=mat(0xf0eeea,{roughness:.25,metalness:.05}),
  brown=mat(0x9b7a5a,{roughness:.9}),olive=mat(0x6d7a4a,{roughness:.9}),dark=mat(0x2a2a2a),white=mat(0xf4f1ea,{roughness:.6}),beige=mat(0xcbb99f,{roughness:.9}),stone=mat(0xd8d0c2,{roughness:.5});
@@ -92,7 +116,7 @@ function bed(x0,y0,x1,y1,head){ // head: 'L' or 'R'
 bed(112,529,269,734,'L'); // master
 bed(512,482,669,672,'R'); // bedroom 2 (top middle)
 bed(135,844,324,1001,'L'); // bedroom 3
-// wardrobes (tall)
+// wardrobes
 B(103,790,423,834,1.6,wood);B(527,790,688,834,1.6,wood);B(377,846,423,969,1.6,wood);
 // console
 B(519,846,698,905,.85,wood);
