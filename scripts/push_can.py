@@ -21,7 +21,20 @@ def giay(f):
                        check=True, capture_output=True, text=True)
     return float(r.stdout)
 
+def doc_elevenlabs(text, voice_id, out):
+    """Khoá do proxy chèn vào header xi-api-key, hoặc đặt ELEVENLABS_API_KEY trên máy riêng."""
+    import urllib.error, urllib.request
+    req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128",
+        json.dumps({"text": text, "model_id": "eleven_v3", "language_code": "vi"}).encode(),
+        {"Content-Type": "application/json", "xi-api-key": os.environ.get("ELEVENLABS_API_KEY", "proxy-injected")})
+    try:
+        out.write_bytes(urllib.request.urlopen(req, timeout=120).read())
+    except urllib.error.HTTPError as e:
+        sys.exit(f"ElevenLabs lỗi {e.code}: {e.read().decode()[:300]}")
+
 async def doc(text, voice, out):
+    if voice.startswith("elevenlabs:"):
+        return doc_elevenlabs(text, voice.split(":", 1)[1], out)
     import edge_tts
     from edge_tts import communicate
     ca = os.environ.get("SSL_CERT_FILE") or "/root/.ccr/ca-bundle.crt"

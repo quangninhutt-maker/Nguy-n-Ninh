@@ -11,6 +11,8 @@ description: Tạo giọng đọc tiếng Việt cho video bán hàng và viết
 | `edge` (đang chạy được) | `vi-VN-NamMinhNeural` (nam), `vi-VN-HoaiMyNeural` (nữ) | Gói `edge-tts`, dịch vụ đọc của Microsoft Edge qua đường không chính thức, có thể ngừng bất cứ lúc nào |
 | `gemini` (cần khoá) | `gemini-3.8-flash-tts`, ví dụ `Sulafat` (ấm), `Kore` (chắc), `Charon` (cung cấp thông tin) | Có hỗ trợ tiếng Việt; chỉnh cảm xúc qua ô `style`, lời thoại được đọc nguyên văn |
 
+ElevenLabs: đặt `"giong": "elevenlabs:<voice_id>"` trong file JSON (model `eleven_v3`, có tiếng Việt). Cần khoá bắt đầu bằng `sk_` cho `api.elevenlabs.io`. Chưa chạy thử thật.
+
 Nguồn Gemini TTS: https://aistudio.google.com/docs/speech-generation
 
 ## Viết lời đọc
