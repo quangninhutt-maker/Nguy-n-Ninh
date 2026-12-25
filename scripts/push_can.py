@@ -50,6 +50,8 @@ def trang_nen(d, goc):
     v = lambda k: html.escape(str(d.get(k) or "[...]"))
     bang = [("Loại căn", "loai_can"), ("DT thông thủy", "dt_thong_thuy"), ("Hướng BC", "huong"),
             ("Giá TTS", "gia_tts"), ("Giá TĐC", "gia_tdc"), ("Giá HTLS", "gia_htls")]
+    if d.get("view"):
+        bang.insert(3, ("View", "view"))
     hang = "".join(f'<div style="display:flex;justify-content:space-between;gap:10px"><span>{n}</span><b class="vang">{v(k)}</b></div>' for n, k in bang)
     cs = "".join(f'<div class="khung" style="flex:1 1 30%;padding:14px;text-align:center"><div style="font-size:24px">{html.escape(c.get("nhan") or "[...]")}</div>'
                  f'<div class="vang" style="font-size:52px;font-weight:800">{html.escape(c.get("so") or "[...]")}</div></div>' for c in d.get("chinh_sach") or [{}])
@@ -59,12 +61,13 @@ def trang_nen(d, goc):
  <div style="width:290px"><div class="vang" style="font-size:46px;font-weight:800">{v("ma_can")}</div>
   {anh_tag(goc, d.get("mat_bang_can"), "width:290px;height:190px")}</div>
  <div style="width:260px;text-align:center">{ten}</div>
- <div class="khung" style="flex:1;padding:14px;font-size:22px;line-height:1.7">{hang}</div>
+ <div class="khung" style="flex:1;padding:8px 14px;font-size:21px;line-height:1.5">{hang}</div>
 </div>
 <div style="height:{MID}px"></div>
 <div class="nen" style="height:{BOT}px;padding:18px;display:flex;flex-direction:column;gap:14px">
  <div style="flex:1;min-height:0;text-align:center">{anh_tag(goc, d.get("mat_bang_tong"), "width:100%;height:100%")}</div>
  <div style="display:flex;flex-wrap:wrap;gap:12px">{cs}</div>
+ <div style="font-size:20px;text-align:center;opacity:.85">{html.escape(d.get("ghi_chu") or "")}</div>
 </div>"""
 
 def trang_chu(c, d, goc):
@@ -118,8 +121,11 @@ def dung(a, d, goc, t, giongs, sync_playwright):
                   ["-f", "lavfi", "-i", f"color=c=0x0a3d28:s={W}x{MID}:r=30"]
             am = ["-i", giong] if giong else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
             # phóng 2x trước zoompan để push-in không bị giật
-            loc = (f"[0:v]scale={W*2}:{MID*2}:force_original_aspect_ratio=increase,crop={W*2}:{MID*2},"
-                   f"zoompan=z='1+0.12*on/{khung}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{MID}:fps=30,"
+            vua = (f"force_original_aspect_ratio=decrease,pad={W*2}:{MID*2}:(ow-iw)/2:0:color=0xf4efe6" if c.get("vua")
+                   else f"force_original_aspect_ratio=increase,crop={W*2}:{MID*2}:(iw-ow)*{float(c.get('lech', 0.5))}:(ih-oh)/2")
+            zoom = 0.04 if c.get("vua") else 0.12
+            loc = (f"[0:v]scale={W*2}:{MID*2}:{vua},"
+                   f"zoompan=z='1+{zoom}*on/{khung}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{MID}:fps=30,"
                    f"pad={W}:{H}:0:{TOP}[m];[m][1:v]overlay[n];[2:v]fade=in:st=0.2:d=0.5:alpha=1[chu];"
                    f"[n][chu]overlay=shortest=0,format=yuv420p[v];[3:a]" + ("loudnorm=I=-14:TP=-1.5,aresample=44100," if giong else "") + "apad[a]")
             ra = t / f"d{i}.mp4"

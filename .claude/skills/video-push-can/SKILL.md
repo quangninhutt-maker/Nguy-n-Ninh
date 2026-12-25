@@ -14,4 +14,7 @@ description: Làm video push căn dọc 9:16 ba tầng, có giọng đọc, từ
    (`--nhap` cho phép thiếu dữ liệu, điền `[...]`, chỉ để xem bố cục.)
 5. Chấm bằng `cham-video`.
 
+Tùy chọn mỗi cảnh: `"vua": true` hiện trọn ảnh (mặt bằng); `"lech": 0..1` chọn phần giữ lại khi cắt ngang (để không mất ghim vị trí căn).
+Phiếu tính giá có thể có hai mức (giá chuẩn và giá sau ưu đãi): hỏi dùng mức nào, hoặc dựng cả hai và ghi rõ điều kiện.
+
 Cần: `ffmpeg`, `playwright`, `edge-tts`.
