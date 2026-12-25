@@ -1,0 +1,11 @@
+{
+  "ma_can": "", "loai_can": "", "dt_thong_thuy": "", "huong": "",
+  "gia_tts": "", "gia_tdc": "", "gia_htls": "",
+  "ten_du_an": "",
+  "mat_bang_can": "", "mat_bang_tong": "", "logo_du_an": "", "logo_ssm": "",
+  "chinh_sach": [ {"nhan": "", "so": ""} ],
+  "giong": "vi-VN-NamMinhNeural",
+  "canh": [
+    {"anh": "", "khau_hieu": "", "loi_doc": ""}
+  ]
+}
