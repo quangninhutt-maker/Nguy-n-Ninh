@@ -42,6 +42,32 @@ async def doc(text, voice, out):
         communicate.SSL_CTX.load_verify_locations(ca)
     await edge_tts.Communicate(text, voice).save(str(out))
 
+CHUYEN = 0.25  # giây chuyển mờ giữa hai cảnh khi "lien_mach"
+
+def cat_lang(vao, ra):
+    """Cắt khoảng lặng đầu và cuối để các câu nối liền nhau, chừa một nhịp nghỉ ngắn."""
+    cat = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04"
+    chay("ffmpeg", "-y", "-i", vao, "-af", f"{cat},areverse,{cat},areverse,apad=pad_dur=0.12", "-ar", "44100", "-ac", "2", ra)
+    return ra
+
+def noi_lien(doan, dai, giongs, t, ra):
+    """Chuyển mờ giữa các cảnh, đặt một đường tiếng liên tục lên trên."""
+    vao, loc, truoc, moc = [], [], "0:v", 0.0
+    for x in doan:
+        vao += ["-i", x]
+    for i in range(1, len(doan)):
+        moc += dai[i - 1]
+        loc.append(f"[{truoc}][{i}:v]xfade=transition=fade:duration={CHUYEN}:offset={moc:.3f}[x{i}]")
+        truoc = f"x{i}"
+    n = len(doan)
+    for i in range(n):
+        vao += ["-i", giongs[i]] if i in giongs else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
+        loc.append(f"[{n + i}:a]aresample=44100,apad,atrim=0:{dai[i]:.3f}[a{i}]")
+    loc.append("".join(f"[a{i}]" for i in range(n)) + f"concat=n={n}:v=0:a=1,loudnorm=I=-14:TP=-1.5,aresample=44100[a]")
+    loc.append(f"[{truoc}]format=yuv420p[v]")
+    chay("ffmpeg", "-y", *vao, "-filter_complex", ";".join(loc), "-map", "[v]", "-map", "[a]", "-t", f"{sum(dai):.3f}",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", ra)
+
 def kiem_tra(d, goc, nhap):
     thieu = [k for k in BAT_BUOC if not d.get(k)]
     if not d.get("chinh_sach") or any(not c.get("so") or not c.get("nhan") for c in d["chinh_sach"]):
@@ -112,6 +138,8 @@ def main():
             elif c.get("loi_doc") and not a.khong_giong:
                 giongs[i] = t / f"g{i}.mp3"
                 asyncio.run(doc(c["loi_doc"], d.get("giong") or "vi-VN-NamMinhNeural", giongs[i]))
+        if d.get("lien_mach"):
+            giongs = {i: cat_lang(g, t / f"s{i}.wav") for i, g in giongs.items()}
         dung(a, d, goc, t, giongs, sync_playwright)
     print(f"{a.ra}: {giay(a.ra):.1f}s, {len(d['canh'])} cảnh")
 
@@ -126,11 +154,16 @@ def dung(a, d, goc, t, giongs, sync_playwright):
             pg.screenshot(path=t / ten, omit_background=True)
             return t / ten
         nen = chup(trang_nen(d, goc), "nen.png")
-        doan = []
+        doan, cac_dai, lien = [], [], bool(d.get("lien_mach"))
         for i, c in enumerate(d["canh"]):
             giong = giongs.get(i)
             dai = max(3.0, giay(giong) + 0.4) if giong else float(c.get("giay") or 3)
-            khung = int(dai * 30)
+            if lien and giong:
+                dai = giay(giong)
+            khung = round(dai * 30)
+            cac_dai.append(khung / 30)
+            if lien and i < len(d["canh"]) - 1:
+                khung += round(CHUYEN * 30)  # phần dư để chuyển mờ sang cảnh sau
             chu = chup(trang_chu(c, d, goc), f"c{i}.png")
             vao = ["-loop", "1", "-framerate", "30", "-i", goc / c["anh"]] if c.get("anh") else \
                   ["-f", "lavfi", "-i", f"color=c=0x0a3d28:s={W}x{MID}:r=30"]
@@ -149,6 +182,9 @@ def dung(a, d, goc, t, giongs, sync_playwright):
                  "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-ar", "44100", "-ac", "2", ra)
             doan.append(ra)
         b.close()
+        if lien:
+            noi_lien(doan, cac_dai, giongs, t, a.ra)
+            return
         (t / "ds.txt").write_text("".join(f"file '{x}'\n" for x in doan))
         chay("ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", t / "ds.txt", "-c", "copy", a.ra)
 
