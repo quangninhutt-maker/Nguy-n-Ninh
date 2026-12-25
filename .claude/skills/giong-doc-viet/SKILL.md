@@ -15,6 +15,11 @@ ElevenLabs: đặt `"giong": "elevenlabs:<voice_id>"` trong file JSON (model `el
 
 Nguồn Gemini TTS: https://aistudio.google.com/docs/speech-generation
 
+## Đọc bằng giọng của chính người dùng (chạy trong máy, miễn phí)
+`pip install vieneu` (Apache-2.0). Cắt 3–8 giây giọng mẫu sạch, `tts.add_voice("ten", mau.wav)`, rồi `tts.save(tts.infer(cau, voice="ten"), ra.wav)` và đưa file vào `am_thanh`.
+- Chỉ nhân bản giọng của chính người dùng, từ file họ tự gửi. Không commit file giọng.
+- Tên riêng nước ngoài dễ đọc sai: tạo vài bản, nhận dạng lại bằng `faster-whisper` rồi chọn, và nhờ người dùng nghe duyệt.
+
 ## Viết lời đọc
 - Viết số thành chữ: "một phẩy tám tỷ", "quý ba năm hai nghìn không trăm hai mươi tám".
 - Mã căn đọc rời: "Y hai, chín, không ba".
