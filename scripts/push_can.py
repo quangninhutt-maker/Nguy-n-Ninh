@@ -107,7 +107,9 @@ def main():
         # đọc giọng trước: asyncio.run không chạy được bên trong sync_playwright
         giongs = {}
         for i, c in enumerate(d["canh"]):
-            if c.get("loi_doc") and not a.khong_giong:
+            if c.get("am_thanh") and not a.khong_giong:  # file giọng thu sẵn
+                giongs[i] = (goc / c["am_thanh"]).resolve()
+            elif c.get("loi_doc") and not a.khong_giong:
                 giongs[i] = t / f"g{i}.mp3"
                 asyncio.run(doc(c["loi_doc"], d.get("giong") or "vi-VN-NamMinhNeural", giongs[i]))
         dung(a, d, goc, t, giongs, sync_playwright)
