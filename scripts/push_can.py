@@ -75,6 +75,7 @@ def kiem_tra(d, goc, nhap):
     if not d.get("canh"):
         sys.exit("Cần ít nhất một cảnh trong 'canh'.")
     anh = [d.get(k) for k in ("mat_bang_can", "mat_bang_tong", "logo_du_an", "logo_ssm")] + [c.get("anh") for c in d["canh"]]
+    anh += [c.get("video") for c in d["canh"]]
     mat = [a for a in anh if a and not (goc / a).is_file()]
     if mat:
         sys.exit("Không tìm thấy ảnh: " + ", ".join(mat))
@@ -167,13 +168,21 @@ def dung(a, d, goc, t, giongs, sync_playwright):
             chu = chup(trang_chu(c, d, goc), f"c{i}.png")
             vao = ["-loop", "1", "-framerate", "30", "-i", goc / c["anh"]] if c.get("anh") else \
                   ["-f", "lavfi", "-i", f"color=c=0x0a3d28:s={W}x{MID}:r=30"]
+            if c.get("video"):  # đoạn quay sẵn: cắt vừa khung giữa, giữ hình cuối nếu lời dài hơn
+                vao = ["-i", goc / c["video"]]
             am = ["-i", giong] if giong else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
             # phóng 2x trước zoompan để push-in không bị giật
             vua = (f"force_original_aspect_ratio=decrease,pad={W*2}:{MID*2}:(ow-iw)/2:0:color=0xf4efe6" if c.get("vua")
                    else f"force_original_aspect_ratio=increase,crop={W*2}:{MID*2}:(iw-ow)*{float(c.get('lech', 0.5))}:(ih-oh)/2")
             zoom = 0.04 if c.get("vua") else 0.12
-            loc = (f"[0:v]scale={W*2}:{MID*2}:{vua},"
-                   f"zoompan=z='1+{zoom}*on/{khung}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{MID}:fps=30,"
+            if c.get("video"):
+                hinh = (f"[0:v]fps=30,scale={W}:{MID}:force_original_aspect_ratio=increase,"
+                        f"crop={W}:{MID}:(iw-ow)*{float(c.get('lech', 0.5))}:(ih-oh)*{float(c.get('doc', 0.5))},"
+                        f"setsar=1,tpad=stop_mode=clone:stop_duration={khung/30:.3f},")
+            else:
+                hinh = (f"[0:v]scale={W*2}:{MID*2}:{vua},"
+                        f"zoompan=z='1+{zoom}*on/{khung}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{MID}:fps=30,")
+            loc = (hinh +
                    f"pad={W}:{H}:0:{TOP}[m];[m][1:v]overlay[n];[2:v]fade=in:st=0.2:d=0.5:alpha=1[chu];"
                    f"[n][chu]overlay=shortest=0,format=yuv420p[v];[3:a]" + ("loudnorm=I=-14:TP=-1.5,aresample=44100," if giong else "") + "apad[a]")
             ra = t / f"d{i}.mp4"

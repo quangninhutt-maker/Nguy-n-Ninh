@@ -17,6 +17,7 @@ description: Làm video push căn dọc 9:16 ba tầng, có giọng đọc, từ
 Tùy chọn mỗi cảnh: `"vua": true` hiện trọn ảnh (mặt bằng); `"lech": 0..1` chọn phần giữ lại khi cắt ngang (để không mất ghim vị trí căn).
 `"am_thanh": "c1.mp3"` dùng file giọng có sẵn thay cho máy đọc.
 `"lien_mach": true` (cấp ngoài cùng): giọng liền một mạch, hình chuyển mờ theo lời.
+Cảnh flycam: khoá `video` thay `anh` (chỉnh `lech`, `doc`). Thắp sáng ô căn bằng `scripts/danh_dau_can.py`; tính vị trí tầng theo tổng số tầng trong bảng hàng, không ước bằng mắt.
 Phiếu tính giá có thể có hai mức (giá chuẩn và giá sau ưu đãi): hỏi dùng mức nào, hoặc dựng cả hai và ghi rõ điều kiện.
 
 Cần: `ffmpeg`, `playwright`, `edge-tts`.
